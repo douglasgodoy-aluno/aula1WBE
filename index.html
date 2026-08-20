@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Cadastro e Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <form id="formulario" class="formulario-principal">
+      <h1>Cadastro</h1>
+      
+      <!-- Campos de Cadastro -->
+      <div class="campo">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome completo" required>
+      </div>
+      
+      <div class="campo">
+        <label for="emailCad">Email:</label>
+        <input type="email" id="emailCad" placeholder="exemplo@email.com" required>
+      </div>
+      
+      <div class="campo">
+        <label for="senhaCad">Senha:</label>
+        <input type="password" id="senhaCad" placeholder="Digite sua senha" required>
+      </div>
+
+      <!-- Separador visual -->
+      <div class="divisoria">
+        <span>Login</span>
+      </div>
+
+      <!-- Campos de Login -->
+      <div class="campo">
+        <label for="emailLog">Email:</label>
+        <input type="email" id="emailLog" placeholder="seu@email.com" required>
+      </div>
+      
+      <div class="campo">
+        <label for="senhaLog">Senha:</label>
+        <input type="password" id="senhaLog" placeholder="Digite sua senha" required>
+      </div>
+
+      <!-- Botão Cadastro -->
+      <button type="submit" class="btn-cadastro">Cadastro</button>
+      
+      <div class="demo-note">🔐 Preencha todos os campos e clique em Cadastro</div>
+    </form>
+  </div>
+
+  <script>
+    (function() {
+      const form = document.getElementById('formulario');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const inputs = form.querySelectorAll('input');
+        let allFilled = true;
+        let firstEmpty = null;
+
+        // Verifica se todos os campos estão preenchidos
+        inputs.forEach(input => {
+          if (!input.value.trim()) {
+            allFilled = false;
+            if (!firstEmpty) firstEmpty = input;
+            input.classList.add('erro');
+          } else {
+            input.classList.remove('erro');
+          }
+        });
+
+        if (!allFilled) {
+          alert('⚠️ Preencha todos os campos antes de continuar.');
+          if (firstEmpty) firstEmpty.focus();
+          return;
+        }
+
+        // Coleta os dados
+        const dados = {
+          'Nome': document.getElementById('nome').value,
+          'Email (Cadastro)': document.getElementById('emailCad').value,
+          'Senha (Cadastro)': document.getElementById('senhaCad').value,
+          'Email (Login)': document.getElementById('emailLog').value,
+          'Senha (Login)': document.getElementById('senhaLog').value
+        };
+
+        // Exibe os dados
+        let msg = '✅ Cadastro realizado com sucesso!\n\n';
+        for (const [campo, valor] of Object.entries(dados)) {
+          msg += `${campo}: ${valor}\n`;
+        }
+        alert(msg);
+
+        // Opcional: limpar o formulário
+        // form.reset();
+        // inputs.forEach(inp => inp.classList.remove('erro'));
+      });
+
+      // Remove a classe de erro quando o usuário começa a digitar
+      document.querySelectorAll('.campo input').forEach(input => {
+        input.addEventListener('input', function() {
+          if (this.value.trim()) {
+            this.classList.remove('erro');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
